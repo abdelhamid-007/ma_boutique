@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'apropos_page.dart';
+import 'login_page.dart';
 
 void main() {
   runApp(const MaBoutiqueApp());
@@ -22,7 +22,7 @@ class MaBoutiqueApp extends StatelessWidget {
         ),
       ),
       // Temporaire : sera remplace par la logique de connexion (E6).
-      home: const AproposPage(),
+      home: const LoginPage(),
     );
   }
 }
