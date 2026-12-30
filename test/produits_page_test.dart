@@ -52,4 +52,53 @@ void main() {
     expect(find.text('15 USD'), findsOneWidget);
     expect(find.byType(ListTile), findsNWidgets(2));
   });
+
+  testWidgets('shows the rating with a star when available', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ProduitsPage(
+          chargeur: () async => [
+            {
+              'title': 'Red Lipstick',
+              'price': 12.99,
+              'rating': 4.5,
+              'thumbnail': 'https://example.com/a.png',
+            },
+          ],
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.byIcon(Icons.star), findsOneWidget);
+    expect(find.text(' 4.5'), findsOneWidget);
+  });
+
+  testWidgets('pulling the list down reloads the products', (tester) async {
+    var appels = 0;
+    await tester.pumpWidget(
+      MaterialApp(
+        home: ProduitsPage(
+          chargeur: () async {
+            appels++;
+            return [
+              {
+                'title': 'Produit $appels',
+                'price': 10,
+                'thumbnail': 'https://example.com/a.png',
+              },
+            ];
+          },
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Produit 1'), findsOneWidget);
+
+    await tester.fling(find.byType(ListView), const Offset(0, 400), 1000);
+    await tester.pumpAndSettle();
+
+    expect(appels, 2);
+    expect(find.text('Produit 2'), findsOneWidget);
+  });
 }

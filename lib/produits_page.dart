@@ -23,6 +23,19 @@ class _ProduitsPageState extends State<ProduitsPage> {
     produits = widget.chargeur();
   }
 
+  // Bonus : tirer la liste vers le bas relance le téléchargement.
+  Future<void> recharger() async {
+    try {
+      final liste = await widget.chargeur();
+      if (!mounted) return;
+      setState(() {
+        produits = Future.value(liste);
+      });
+    } catch (_) {
+      // En cas d'erreur, on garde l'ancienne liste.
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -39,35 +52,48 @@ class _ProduitsPageState extends State<ProduitsPage> {
             );
           }
           final liste = snapshot.data!;
-          return ListView.builder(
-            itemCount: liste.length,
-            itemBuilder: (context, index) {
-              final produit = liste[index];
-              return ListTile(
-                leading: Image.network(
-                  produit['thumbnail'],
-                  width: 56,
-                  webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
-                  errorBuilder: (context, error, stack) =>
-                      const Icon(Icons.image_not_supported, size: 56),
-                ),
-                title: Text(produit['title']),
-                subtitle: Text('${produit['price']} USD'),
-                onTap: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => ProduitPage(
-                        titre: produit['title'],
-                        prix: produit['price'],
-                        image: produit['thumbnail'],
-                        stock: produit['stock'],
+          return RefreshIndicator(
+            onRefresh: recharger,
+            child: ListView.builder(
+              physics: const AlwaysScrollableScrollPhysics(),
+              itemCount: liste.length,
+              itemBuilder: (context, index) {
+                final produit = liste[index];
+                return ListTile(
+                  leading: Image.network(
+                    produit['thumbnail'],
+                    width: 56,
+                    webHtmlElementStrategy: WebHtmlElementStrategy.fallback,
+                    errorBuilder: (context, error, stack) =>
+                        const Icon(Icons.image_not_supported, size: 56),
+                  ),
+                  title: Text(produit['title']),
+                  subtitle: Row(
+                    children: [
+                      Text('${produit['price']} USD'),
+                      if (produit['rating'] != null) ...[
+                        const SizedBox(width: 12),
+                        const Icon(Icons.star, size: 16, color: Colors.amber),
+                        Text(' ${produit['rating']}'),
+                      ],
+                    ],
+                  ),
+                  onTap: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => ProduitPage(
+                          titre: produit['title'],
+                          prix: produit['price'],
+                          image: produit['thumbnail'],
+                          stock: produit['stock'],
+                        ),
                       ),
-                    ),
-                  );
-                },
-              );
-            },
+                    );
+                  },
+                );
+              },
+            ),
           );
         },
       ),
