@@ -19,6 +19,17 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
+  void seConnecter() {
+    if (nomController.text.isEmpty || motDePasseController.text.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Remplissez tous les champs')),
+      );
+      return;
+    }
+    // TODO (E6) : memoriser la connexion, puis ouvrir l'accueil
+    // avec Navigator.pushReplacement.
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -62,8 +73,7 @@ class _LoginPageState extends State<LoginPage> {
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
-                    // La validation arrive a l'etape suivante (E1b).
-                    onPressed: () {},
+                    onPressed: seConnecter,
                     child: const Text('Se connecter'),
                   ),
                 ),

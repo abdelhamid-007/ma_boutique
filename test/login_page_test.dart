@@ -19,4 +19,34 @@ void main() {
     expect(champs[0].obscureText, isFalse);
     expect(champs[1].obscureText, isTrue);
   });
+
+  testWidgets('empty fields show the SnackBar', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+    await tester.tap(find.text('Se connecter'));
+    await tester.pump();
+
+    expect(find.text('Remplissez tous les champs'), findsOneWidget);
+  });
+
+  testWidgets('one empty field still shows the SnackBar', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+    await tester.enterText(find.byType(TextField).first, 'Sara');
+    await tester.tap(find.text('Se connecter'));
+    await tester.pump();
+
+    expect(find.text('Remplissez tous les champs'), findsOneWidget);
+  });
+
+  testWidgets('filled fields show no SnackBar', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: LoginPage()));
+
+    await tester.enterText(find.byType(TextField).first, 'Sara');
+    await tester.enterText(find.byType(TextField).last, 'secret');
+    await tester.tap(find.text('Se connecter'));
+    await tester.pump();
+
+    expect(find.text('Remplissez tous les champs'), findsNothing);
+  });
 }
