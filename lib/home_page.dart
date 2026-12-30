@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'my_drawer.dart';
+
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -29,7 +31,7 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Ma Boutique')),
-      // Le tiroir (drawer) arrive à l'étape suivante (E2b).
+      drawer: MyDrawer(nom: nom),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
