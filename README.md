@@ -1,17 +1,48 @@
-# ma_boutique
+# Ma Boutique
 
-A new Flutter project.
+![CI](https://github.com/abdelhamid-007/ma_boutique/actions/workflows/ci.yml/badge.svg)
 
-## Getting Started
+Examen TP Développement mobile, Semestre 01 · 2026/2027 (enseignant : Ahmed Ammar).
 
-This project is a starting point for a Flutter application.
+## Auteur
 
-A few resources to get you started if this is your first Flutter project:
+- **Nom :** NOM
+- **Prénom :** Prénom
+- **Groupe :** Groupe A
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Description
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Application Flutter de boutique : connexion, accueil avec tiroir, liste des
+produits téléchargée depuis l'API [DummyJSON](https://dummyjson.com/products?limit=20),
+détail d'un produit avec quantité et total, page « À propos ». La connexion est
+mémorisée avec `shared_preferences`.
+
+## Fonctionnalités
+
+| Partie | Contenu | Fichier(s) |
+|---|---|---|
+| E1 | Écran de connexion | `lib/login_page.dart` |
+| E2 | Accueil et tiroir | `lib/home_page.dart`, `lib/my_drawer.dart` |
+| E3 | Page À propos | `lib/apropos_page.dart` |
+| E4 | Liste des produits (API) | `lib/api.dart`, `lib/produits_page.dart` |
+| E5 | Détail, quantité et total | `lib/produit_page.dart` |
+| E6 | Connexion mémorisée | `lib/main.dart` (+ connexion et déconnexion) |
+| E7 | GitHub et README | `README.md` |
+
+## Lancer le projet
+
+```bash
+flutter pub get
+flutter run -d chrome
+```
+
+## Tests et intégration continue
+
+```bash
+dart format .
+flutter analyze
+flutter test
+```
+
+Chaque `push` lance le workflow GitHub Actions (`.github/workflows/ci.yml`) :
+formatage, analyse, tests, puis build web.
