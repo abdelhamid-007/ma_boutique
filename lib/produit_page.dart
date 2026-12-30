@@ -19,10 +19,24 @@ class ProduitPage extends StatefulWidget {
 }
 
 class _ProduitPageState extends State<ProduitPage> {
-  // La quantité et le total arrivent à l'étape suivante (E5b).
+  int quantite = 1;
+
+  void diminuer() {
+    if (quantite > 1) {
+      setState(() => quantite--);
+    }
+  }
+
+  void augmenter() {
+    if (quantite < widget.stock) {
+      setState(() => quantite++);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final total = quantite * widget.prix;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Produit')),
       body: Center(
@@ -57,6 +71,52 @@ class _ProduitPageState extends State<ProduitPage> {
               Text(
                 'Stock : ${widget.stock}',
                 style: const TextStyle(color: Colors.grey),
+              ),
+              const SizedBox(height: 24),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  IconButton.filled(
+                    style: IconButton.styleFrom(backgroundColor: Colors.orange),
+                    onPressed: diminuer,
+                    icon: const Icon(Icons.remove),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
+                    child: Text(
+                      '$quantite',
+                      style: const TextStyle(fontSize: 28),
+                    ),
+                  ),
+                  IconButton.filled(
+                    style: IconButton.styleFrom(
+                      backgroundColor: Colors.lightGreen,
+                    ),
+                    onPressed: augmenter,
+                    icon: const Icon(Icons.add),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'Total : ${total.toStringAsFixed(2)} USD',
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: () {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(
+                      content: Text(
+                        '$quantite × ${widget.titre} ajouté(s) au panier',
+                      ),
+                    ),
+                  );
+                },
+                child: const Text('Ajouter au panier'),
               ),
             ],
           ),
