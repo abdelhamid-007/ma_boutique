@@ -3,6 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'apropos_page.dart';
 import 'login_page.dart';
+import 'produits_page.dart';
 
 class MyDrawer extends StatelessWidget {
   final String nom;
@@ -56,7 +57,10 @@ class MyDrawer extends StatelessWidget {
             title: const Text('Produits'),
             onTap: () {
               Navigator.pop(context);
-              // TODO (E4) : ouvrir la liste des produits.
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const ProduitsPage()),
+              );
             },
           ),
           ListTile(

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'my_drawer.dart';
+import 'produits_page.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -50,8 +51,12 @@ class _HomePageState extends State<HomePage> {
                 backgroundColor: Colors.lightGreen,
                 foregroundColor: Colors.white,
               ),
-              // TODO (E4) : ouvrir la liste des produits.
-              onPressed: () {},
+              onPressed: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const ProduitsPage()),
+                );
+              },
               child: const Text('Voir les produits'),
             ),
           ],
