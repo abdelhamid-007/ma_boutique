@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'home_page.dart';
 
 // E1 : StatefulWidget, car la page lit le texte de ses champs.
 class LoginPage extends StatefulWidget {
@@ -19,15 +22,24 @@ class _LoginPageState extends State<LoginPage> {
     super.dispose();
   }
 
-  void seConnecter() {
+  Future<void> seConnecter() async {
     if (nomController.text.isEmpty || motDePasseController.text.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Remplissez tous les champs')),
       );
       return;
     }
-    // TODO (E6) : memoriser la connexion, puis ouvrir l'accueil
-    // avec Navigator.pushReplacement.
+    // E6 : memoriser la connexion.
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('connecte', true);
+    await prefs.setString('nom', nomController.text);
+
+    // Apres un await, on verifie que la page existe encore.
+    if (!mounted) return;
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(builder: (_) => const HomePage()),
+    );
   }
 
   @override
