@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'api.dart';
+import 'produit_page.dart';
 
 class ProduitsPage extends StatefulWidget {
   // `chargeur` sert aux tests ; dans l'application, c'est chargerProduits.
@@ -52,8 +53,19 @@ class _ProduitsPageState extends State<ProduitsPage> {
                 ),
                 title: Text(produit['title']),
                 subtitle: Text('${produit['price']} USD'),
-                // TODO (E5) : ouvrir la page de détail du produit.
-                onTap: () {},
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => ProduitPage(
+                        titre: produit['title'],
+                        prix: produit['price'],
+                        image: produit['thumbnail'],
+                        stock: produit['stock'],
+                      ),
+                    ),
+                  );
+                },
               );
             },
           );
